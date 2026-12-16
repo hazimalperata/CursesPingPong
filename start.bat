@@ -1,17 +1,26 @@
 @echo off
 title Terminal Ping Pong
-mode con cols=100 lines=35
+cd /d "%~dp0"
 
-if not exist .venv (
-    echo .venv not found!
-    echo Please create a virtual environment:
-    echo python -m venv .venv
-    pause
-    exit /b
+if not exist .venv\Scripts\activate.bat (
+    echo Creating virtual environment...
+    python -m venv .venv
+    if errorlevel 1 (
+        echo Could not create .venv. Is Python 3.10+ installed and on PATH?
+        pause
+        exit /b 1
+    )
 )
 
 call .venv\Scripts\activate.bat
-pip install -r requirements.txt >nul 2>&1
+python -m pip install -q -r requirements.txt
+if errorlevel 1 (
+    echo Dependency installation failed.
+    pause
+    exit /b 1
+)
+
+mode con cols=100 lines=35
 python main.py
 
 pause

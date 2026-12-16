@@ -10,7 +10,8 @@ A Python-based terminal ping pong game/application.
 
 ## Requirements
 
-- Python 3.10+ (recommended)
+- Python 3.10+ (tested on 3.12 and 3.13)
+- On Windows `windows-curses` is installed from `requirements.txt` (on Linux/macOS curses is built in)
 
 Check your Python version:
 
@@ -48,7 +49,7 @@ pip install -r requirements.txt
 
 ### Option 1: Using the batch file (Windows)
 
-Simply run:
+Simply run (it creates `.venv` and installs the dependencies if needed):
 
 ```bash
 start.bat
